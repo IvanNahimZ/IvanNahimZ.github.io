@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Tracker — ZEVS Apps</title>
+  <meta name="description" content="Call Tracker — анализ и статистика звонков. Вся статистика хранится локально на вашем устройстве.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #070B14;
+      --bg-card: rgba(15, 20, 35, 0.8);
+      --gold: #FFD700;
+      --text: #FFFFFF;
+      --text-secondary: #C8C8D0;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, #070B14 0%, #0D1225 30%, #111035 60%, #0A0A1A 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(100, 60, 200, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -300px;
+      left: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.06);
+      position: relative;
+      z-index: 1;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .back-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .back-link:hover { opacity: 0.7; }
+
+    /* Hero */
+    .app-hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    .app-icon {
+      width: 140px;
+      height: 140px;
+      border-radius: 28px;
+      margin: 0 auto 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(255, 215, 0, 0.15);
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .app-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .app-hero .tagline {
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      max-width: 550px;
+      margin: 0 auto 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: var(--gold);
+      color: #000000;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Screenshots */
+    .screenshot-section {
+      padding: 40px 0 60px;
+    }
+
+    .screenshot-section h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .screenshot-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.12);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .screenshot-frame:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    .screenshot-placeholder {
+      aspect-ratio: 9/16;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px;
+      border: 2px dashed rgba(255, 215, 0, 0.15);
+      border-radius: 20px;
+    }
+
+    /* Features */
+    .features {
+      padding: 60px 0;
+    }
+
+    .features h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: rgba(15, 20, 35, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1px solid rgba(255, 215, 0, 0.06);
+      transition: border-color 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(255, 215, 0, 0.2);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 16px;
+    }
+
+    .feature-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Privacy */
+    .privacy-note {
+      padding: 40px 0 60px;
+      text-align: center;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .privacy-badge svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .privacy-link {
+      display: block;
+      margin-top: 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .privacy-link:hover { color: var(--gold); }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 215, 0, 0.06);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .screenshots-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+      }
+      .features-grid { grid-template-columns: 1fr; }
+      .app-icon { width: 110px; height: 110px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="ZEVS Apps">
+        <span class="logo-text">ZEVS Apps</span>
+      </a>
+      <a href="index.html" class="back-link">&larr; Все проекты</a>
+    </div>
+  </header>
+
+  <!-- APP HERO -->
+  <section class="app-hero">
+    <div class="container">
+      <div class="app-icon">
+        <img src="assets/call-tracker-icon.png" alt="Call Tracker">
+      </div>
+      <h1>Call Tracker</h1>
+      <p class="tagline">Приложение Call Tracker поможет вам анализировать входящие и исходящие звонки. Вся статистика хранится локально на вашем устройстве.</p>
+      <a href="https://www.rustore.ru/catalog/app/com.personalring.app" target="_blank" rel="noopener" class="btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17A1.5 1.5 0 014.5 2h15A1.5 1.5 0 0121 3.5v17l-9-4-9 4z"/></svg>
+        Загрузить в RuStore
+      </a>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="screenshot-section">
+    <div class="container">
+      <h2>Скриншоты</h2>
+      <div class="screenshots-grid">
+        <div class="screenshot-frame">
+          <img src="assets/call-tracker-screenshot.png" alt="Call Tracker — Главный экран">
+        </div>
+        <div class="screenshot-frame">
+          <img src="assets/call-tracker-screenshot-2.png" alt="Call Tracker — Контакты">
+        </div>
+        <div class="screenshot-frame">
+          <img src="assets/call-tracker-screenshot-3.png" alt="Call Tracker — Статистика">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <h2>Возможности</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 44 44" fill="none"><rect x="4" y="4" width="36" height="36" rx="8" stroke="#FFD700" stroke-width="2"/><path d="M14 22h16M22 14v16" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Статистика звонков</h3>
+          <p>Отслеживайте все входящие и исходящие звонки в одном месте.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="18" r="8" stroke="#FFD700" stroke-width="2"/><path d="M10 38c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Топ контактов</h3>
+          <p>Узнайте, кто звонит вам чаще всего — рейтинг самых активных контактов.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 44 44" fill="none"><path d="M22 8l3 6h7l-5.5 4 2 7L22 21l-6.5 4 2-7L12 14h7l3-6z" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Избранное</h3>
+          <p>Отмечайте важных людей звёздочкой — они всегда будут на виду.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="14" stroke="#FFD700" stroke-width="2"/><path d="M22 14v8l6 4" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Пропущенные</h3>
+          <p>Быстро находите пропущенные вызовы за последнюю неделю.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 44 44" fill="none"><rect x="8" y="8" width="28" height="28" rx="4" stroke="#FFD700" stroke-width="2"/><path d="M16 22h12M16 16h8M16 28h10" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Подробная аналитика</h3>
+          <p>Просматривайте детальную статистику по каждому контакту.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="32" rx="4" stroke="#FFD700" stroke-width="2"/><path d="M18 32h8" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="30" r="1.5" fill="#FFD700"/></svg>
+          </div>
+          <h3>Локальное хранение</h3>
+          <p>Все данные остаются на вашем устройстве — ничего не отправляется на сервер.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="privacy-note">
+    <div class="container">
+      <div class="privacy-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Данные не передаются на сервер — конфиденциальность гарантирована
+      </div>
+      <a href="call-tracker-privacy.html" class="privacy-link">Политика конфиденциальности приложения Call Tracker</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>ZEVS Apps</span>. Сделано с помощью AI.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

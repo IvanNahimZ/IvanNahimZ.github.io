@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — ZEVS Apps</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #070B14;
+      --gold: #FFD700;
+      --text: #FFFFFF;
+      --text-secondary: #C8C8D0;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, #070B14 0%, #0D1225 30%, #111035 60%, #0A0A1A 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.8;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(100, 60, 200, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -300px;
+      left: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.06);
+      position: relative;
+      z-index: 1;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .back-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .back-link:hover { opacity: 0.7; }
+
+    main {
+      padding: 60px 0 100px;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .date {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 32px 0 12px;
+      color: var(--gold);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    ul {
+      color: var(--text-secondary);
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { opacity: 0.7; }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 215, 0, 0.06);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.jpg" alt="ZEVS Apps">
+        <span class="logo-text">ZEVS Apps</span>
+      </a>
+      <a href="index.html" class="back-link">&larr; На главную</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Политика конфиденциальности</h1>
+      <p class="date">Последнее обновление: 26 июля 2026 г.</p>
+
+      <p>ZEVS Apps уважает вашу приватность. Данная политика описывает, каким образом собираются, используются и защищаются данные при использовании моих приложений и веб-сайтов.</p>
+
+      <h2>Сбор данных</h2>
+      <p>Мои приложения могут собирать следующие данные:</p>
+      <ul>
+        <li>Данные об использовании приложения (статистика, аналитика)</li>
+        <li>Информация о звонках (для приложения Call Tracker) — обрабатывается локально на вашем устройстве</li>
+        <li>Техническая информация (версия устройства, тип ОС)</li>
+      </ul>
+
+      <h2>Использование данных</h2>
+      <p>Собранные данные используются исключительно для:</p>
+      <ul>
+        <li>Улучшения функциональности приложений</li>
+        <li>Предоставления вам статистики и аналитики</li>
+        <li>Обеспечения стабильной работы сервисов</li>
+      </ul>
+
+      <h2>Хранение и защита</h2>
+      <p>Данные хранятся на защищённых серверах и шифруются при передаче. Я не продаю и не передаю ваши данные третьим лицам.</p>
+
+      <h2>Контакты</h2>
+      <p>По вопросам конфиденциальности обращайтесь: <a href="mailto:zevs.apps@gmail.com">zevs.apps@gmail.com</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <span>ZEVS Apps</span>. Сделано с помощью AI.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
